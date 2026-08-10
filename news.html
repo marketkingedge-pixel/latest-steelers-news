@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>All Steelers News | Latest Steelers News</title>
+<meta name="description" content="Every Pittsburgh Steelers headline in one live-updating feed — training camp, roster moves, injuries, and more." />
+<link rel="canonical" href="https://lateststeelersnews.com/news.html" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23000'/%3E%3Ccircle cx='50' cy='50' r='42' fill='%23FFB612'/%3E%3Ctext x='50' y='66' font-size='50' font-family='Georgia,serif' font-weight='900' text-anchor='middle' fill='%23000'%3ES%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <span class="brand-mark">S</span>
+      <span class="brand-text">
+        <span class="t1">Latest Steelers News</span>
+        <span class="t2">Pittsburgh &middot; Est. 2026</span>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+    <nav class="mainnav">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/news.html" class="active">News</a></li>
+        <li><a href="/stadium.html">Stadium</a></li>
+        <li><a href="/about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="ticker">
+  <div class="ticker-track" id="ticker-track"><span>Loading the latest Steelers headlines…</span></div>
+</div>
+
+<section class="page-header">
+  <div class="wrap">
+    <h1>All Steelers Headlines</h1>
+    <p>Pulled live from trusted Steelers beat outlets and merged into one feed. Refresh anytime for the newest stories.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Live Feed</h2>
+      <span class="badge-updated" id="live-badge" style="display:none;"><span class="dot"></span> Live feed</span>
+    </div>
+    <div class="news-grid" id="all-news">
+      <p class="news-state">Loading the latest Steelers headlines…</p>
+    </div>
+    <div style="text-align:center;margin-top:30px;">
+      <button class="btn outline" id="load-more" style="cursor:pointer;">Load More</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h5>Latest Steelers News</h5>
+        <p>An independent, fan-run site delivering Pittsburgh Steelers headlines and Acrisure Stadium coverage.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/news.html">News</a></li>
+          <li><a href="/stadium.html">Stadium</a></li>
+          <li><a href="/about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>More Steelers Coverage</h5>
+        <ul>
+          <li><a href="https://www.steelers.com" target="_blank" rel="noopener noreferrer">Steelers.com</a></li>
+          <li><a href="https://steelersdepot.com" target="_blank" rel="noopener noreferrer">Steelers Depot</a></li>
+          <li><a href="https://www.behindthesteelcurtain.com" target="_blank" rel="noopener noreferrer">Behind the Steel Curtain</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclaimer">
+      &copy; <span class="year">2026</span> Latest Steelers News. Unofficial fan site — not affiliated with the Pittsburgh Steelers or the NFL.
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js"></script>
+<script>
+  renderTicker();
+  let currentLimit = 15;
+  renderNewsInto("all-news", { limit: currentLimit });
+  document.getElementById("load-more").addEventListener("click", () => {
+    currentLimit += 15;
+    renderNewsInto("all-news", { limit: currentLimit });
+  });
+</script>
+</body>
+</html>
